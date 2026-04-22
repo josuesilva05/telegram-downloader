@@ -1,0 +1,13 @@
+services:
+  downloader:
+    build: .
+    container_name: telegram_downloader
+    env_file:
+      - .env
+    volumes:
+      - ./downloads:/app/downloads
+      - ./sessions:/app/sessions
+    # Keep stdin open so the user can interact if Telegram asks for a code/password
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
